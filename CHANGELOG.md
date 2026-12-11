@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-12
+
+### Security
+- Encode quotes in `data-study-uid` HTML attributes so a quote in a DICOM Study Instance UID cannot break out of the attribute (AURA-2768)
+- Pin axios to 1.21.0 for CVE-2026-42044 and CVE-2026-42264; pin `@zip.js/zip.js` 2.8.30, uuid 13.0.1, and transitive follow-redirects 1.16.1, form-data 4.0.6, nanoid 5.1.16 (AURA-2768)
+- Bump vite from 7.3.2 to 7.3.8 (GHSA-p4f5-76q4-ffq7 / AURA-2657)
+
 ## [1.1.1] - 2026-08-26
 
 ### Added
