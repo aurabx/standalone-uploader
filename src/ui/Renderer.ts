@@ -615,7 +615,7 @@ export class Renderer {
     const modalities = study.modalities?.join(', ') || '';
 
     return `
-      <div class="sal-study-card" data-study-uid="${study.study_uid}">
+      <div class="sal-study-card" data-study-uid="${this.escapeAttr(study.study_uid)}">
         <div class="sal-study-info">
           <div class="sal-study-name">${this.escapeHtml(name)}</div>
           <div class="sal-study-desc">
@@ -632,7 +632,7 @@ export class Renderer {
         </div>
         <div class="sal-study-actions">
           <span class="sal-images-count">${study.images} image${study.images !== 1 ? 's' : ''} over ${study.series_count} series</span>
-          <button class="sal-btn sal-btn-skip sal-remove-study" data-study-uid="${study.study_uid}">
+          <button class="sal-btn sal-btn-skip sal-remove-study" data-study-uid="${this.escapeAttr(study.study_uid)}">
             Skip these
           </button>
         </div>
@@ -841,6 +841,16 @@ export class Renderer {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+  }
+
+  /**
+   * Escape a value for a double-quoted HTML attribute.
+   * escapeHtml leaves quotes intact, which would break out of the attribute.
+   */
+  private escapeAttr(text: string): string {
+    return this.escapeHtml(text)
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   /**

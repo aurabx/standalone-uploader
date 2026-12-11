@@ -202,6 +202,23 @@ describe('Renderer', () => {
     });
   });
 
+  it('does not treat quotes in study_uid as extra HTML attributes', () => {
+    const uid = '1.2.3" onclick="alert(1)';
+    seedStart(store, {
+      step: 'pending',
+      totalFiles: 1,
+      studies: [makeStudy({ study_uid: uid })],
+    });
+    const r = new Renderer('uploader', store);
+    r.mount();
+    const card = container.querySelector('.sal-study-card') as HTMLElement;
+    const btn = container.querySelector('.sal-remove-study') as HTMLElement;
+    expect(card.getAttribute('onclick')).toBeNull();
+    expect(btn.getAttribute('onclick')).toBeNull();
+    expect(card.dataset.studyUid).toBe(uid);
+    expect(btn.dataset.studyUid).toBe(uid);
+  });
+
   it('renders pending study card fallbacks when metadata is sparse', () => {
     seedStart(store, {
       step: 'pending',
