@@ -8,6 +8,7 @@
     <IsTestProject>true</IsTestProject>
     <OutputType>Exe</OutputType>
     <RootNamespace>Aura.UploaderClient.Tests</RootNamespace>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
   </PropertyGroup>
 
   <ItemGroup>
