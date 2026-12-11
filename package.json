@@ -55,10 +55,10 @@
     "@uppy/drag-drop": "^5.1.0",
     "@uppy/status-bar": "^5.1.0",
     "@uppy/tus": "^5.1.1",
-    "@zip.js/zip.js": "^2.8.26",
-    "axios": "^1.15.1",
+    "@zip.js/zip.js": "^2.8.30",
+    "axios": "^1.21.0",
     "dicom-parser": "^1.8.21",
-    "uuid": "^13.0.0"
+    "uuid": "^13.0.1"
   },
   "peerDependencies": {
     "@aurabx/uploader-client": "^1.0.0"
@@ -66,6 +66,16 @@
   "peerDependenciesMeta": {
     "@aurabx/uploader-client": {
       "optional": true
+    }
+  },
+  "pnpm": {
+    "overrides": {
+      "axios": "1.21.0",
+      "@zip.js/zip.js": "2.8.30",
+      "follow-redirects": "1.16.1",
+      "form-data": "4.0.6",
+      "nanoid@^5.0.0": "5.1.16",
+      "uuid": "13.0.1"
     }
   }
 }
