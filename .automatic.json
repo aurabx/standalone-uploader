@@ -1,29 +1,24 @@
 {
   "agents": [
     "claude",
-    "cursor",
-    "codex"
+    "cursor"
   ],
   "contexts": [
     "aurabox"
   ],
   "custom_agents": [],
   "custom_commands": [],
-  "custom_skills": [],
   "description": "",
   "file_rules": {
     "_project": [
       "automatic-service",
-      "automatic-process",
-      "automatic-code",
-      "automatic-general",
-      "automatic-prose",
       "local-git-rules",
-      "thinking-effort",
-      "automatic-workflow",
-      "local-rules",
-      "local-long-running-work",
-      "ethics"
+      "automatic-choosing-subagents",
+      "compact-process",
+      "compact-code",
+      "compact-general",
+      "compact-prose",
+      "thinking-effort"
     ]
   },
   "id": "c134975c-e842-4ba6-ac6d-a94f3fe5119a",
@@ -48,7 +43,19 @@
   "providers": [],
   "skills": [
     "aurabox-rest-api",
-    "automatic"
+    "automatic",
+    "subagent-coding-workflow",
+    "upgrade-dependencies",
+    "architecture-md",
+    "automatic-code-review",
+    "automatic-debugging",
+    "automatic-database-design",
+    "automatic-documentation",
+    "automatic-performance",
+    "automatic-qa-review",
+    "automatic-refactoring",
+    "automatic-security-review",
+    "automatic-testing"
   ],
   "tools": [
     "dev-servers"
