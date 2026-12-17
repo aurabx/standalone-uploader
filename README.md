@@ -14,6 +14,7 @@ A standalone DICOM uploader component for embedding in external applications. Th
 - [Backend Requirements](#backend-requirements)
 - [Security Best Practices](#security-best-practices)
 - [Development](#development)
+- [Releasing](#releasing)
 
 ## Installation
 
@@ -470,6 +471,30 @@ The example is useful for:
 - Testing the uploader component locally
 - Seeing how HMAC signing works (for backend implementation reference)
 - Debugging authentication issues
+
+## Releasing
+
+Pushing a `v*` tag publishes the package to npm and creates a GitHub Release. The workflow is `.github/workflows/publish.yml`.
+
+1. Add a `## [<version>]` section to `CHANGELOG.md`, for example `## [1.2.0] - 2026-12-20`. The GitHub Release body comes from this section. The workflow fails if the section is missing or empty.
+2. Merge the changelog to `main`.
+3. Tag the commit to release and push the tag:
+
+   ```bash
+   git tag v1.2.0 && git push origin v1.2.0
+   ```
+
+The workflow sets `version` in `package.json` from the tag, so you do not need to bump it by hand. It runs the tests and the build, then publishes with provenance. A failed test, build or publish stops the run before the Release is created.
+
+### First-time setup: npm Trusted Publisher
+
+The workflow publishes with [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers) (OIDC). It needs no `NPM_TOKEN` secret. Before the first tagged release, an npm maintainer of `@aurabx/standalone-uploader` must add a Trusted Publisher on npmjs.com, under the package's **Settings**:
+
+- Publisher: GitHub Actions
+- Organization or user: `aurabx`
+- Repository: `standalone-uploader`
+- Workflow filename: `publish.yml`
+- Environment: leave blank
 
 ## License
 

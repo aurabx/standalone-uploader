@@ -12,7 +12,9 @@ When a `v*` git tag is pushed to GitHub, CI publishes `@aurabx/standalone-upload
 | npm auth | Trusted Publishing (OIDC). No `NPM_TOKEN` secret |
 | Version source | CI rewrites `package.json` `version` from the tag (strip leading `v`) |
 | GitHub Release | Yes, with body from `CHANGELOG.md` |
-| Package manager | pnpm via Corepack (matches `packageManager` in `package.json`) |
+| Package manager | pnpm via `pnpm/action-setup`, which reads `packageManager` in `package.json`. Corepack is not used because Node 25+ no longer bundles it |
+| Publish command | `npm publish`, not `pnpm publish`. npm's OIDC support is the reference implementation (decided 2026-12-17) |
+| `package.json` `repository` | Required. npm provenance rejects a publish whose `repository.url` does not match the source repo |
 
 ## Workflow
 
@@ -26,13 +28,13 @@ File: `.github/workflows/publish.yml`
 ### Steps (in order)
 
 1. Checkout the tagged commit.
-2. Set up Node.js LTS and enable Corepack / pnpm.
+2. Set up pnpm (from `packageManager`) and Node.js LTS.
 3. `pnpm install --frozen-lockfile`
 4. Derive version from `GITHUB_REF_NAME` by stripping a leading `v`. Reject the tag if the remainder is not valid semver.
 5. Rewrite only the `version` field in `package.json` to that value (runner workspace only; do not commit).
 6. `pnpm test`
 7. `pnpm build`
-8. `pnpm publish --provenance --access public --no-git-checks`
+8. `npm publish --provenance --access public` (npm CLI 11.5.1 or later, for Trusted Publishing)
 9. Create a GitHub Release for the tag:
    - Release name is the tag (for example `v1.2.0`).
    - Body is the `## [<version>]` section from `CHANGELOG.md` (heading excluded).
