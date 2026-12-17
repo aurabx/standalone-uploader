@@ -77,5 +77,9 @@
       "nanoid@^5.0.0": "5.1.16",
       "uuid": "13.0.1"
     }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aurabx/standalone-uploader.git"
   }
 }
