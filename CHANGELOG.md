@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-17
+
+### Added
+- Publish workflow: pushing a `v*` tag tests, builds and publishes the package to npm with provenance through npm Trusted Publishing, then creates a GitHub Release from this changelog
+- Releasing section and Publish status badge in `README.md`
+
+### Changed
+- `package.json` now declares its `repository`, which npm provenance requires
+- `pnpm-lock.yaml` specifiers now match `pnpm.overrides`, so `pnpm install --frozen-lockfile` succeeds
+
 ## [1.1.3] - 2026-12-12
 
 ### Security
