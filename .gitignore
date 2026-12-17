@@ -47,3 +47,5 @@ tmp/
 /CLAUDE.md
 # END Automatic-managed
 /.codex
+/.junie/
+/.opencode/
